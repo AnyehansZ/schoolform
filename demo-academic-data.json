@@ -1,0 +1,46 @@
+{
+  "source": "synthetic-demo",
+  "period": {
+    "id": "demo-term-1",
+    "academicYear": "2025/2026",
+    "semesterLabel": "First semester"
+  },
+  "registeredCourses": [
+    {
+      "code": "DEMO 101",
+      "title": "Foundations of Study",
+      "credits": 3,
+      "id": "foundations",
+      "instructor": "Taylor Reed",
+      "role": "required",
+      "days": [
+        "Monday",
+        "Wednesday"
+      ],
+      "starts": "09:00",
+      "ends": "10:30",
+      "room": "Demo Hall A"
+    },
+    {
+      "code": "DEMO 108",
+      "title": "Everyday Data Skills",
+      "credits": 3,
+      "id": "data-skills",
+      "instructor": "Morgan Vale",
+      "role": "elective",
+      "days": [
+        "Tuesday"
+      ],
+      "starts": "11:00",
+      "ends": "12:30",
+      "room": "Demo Lab B"
+    },
+    {
+      "code": "DEMO 114",
+      "title": "Writing and Research",
+      "credits": 2,
+      "id": "writing",
+      "role": "required"
+    }
+  ]
+}

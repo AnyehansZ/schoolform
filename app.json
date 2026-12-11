@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "schoolform",
+    "slug": "schoolform",
+    "icon": "./assets/schoolform-icon.png",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.anyehansz.campusstudent",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/schoolform-foreground.png",
+        "backgroundColor": "#284FD6"
+      }
+    },
+    "updates": { "enabled": false },
+    "plugins": ["expo-router", "./plugins/with-android-privacy.cjs"]
+  }
+}

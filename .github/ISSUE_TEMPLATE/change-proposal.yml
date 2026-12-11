@@ -1,0 +1,23 @@
+name: Change proposal
+description: Propose a feature, design change, or significant technical change.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: What should be easier, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach
+      description: Describe the smallest useful change and what it would leave out.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How to verify it
+      description: Use fictional fixtures only. Do not include real university or planner data.

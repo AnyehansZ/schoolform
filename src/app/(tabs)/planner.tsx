@@ -1,9 +1,10 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, BackHandler, Text, TextInput, View } from 'react-native';
+import { Alert, BackHandler, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PlannerCalendar } from '../../components/planner-calendar';
+import { CardChips, SummaryCard } from '../../components/summary-card';
 import { usePlanner } from '../../core/plan-store';
-import { dayLabel, groupAgenda, localDate, overlaps, validatePlan, type PlanDraft, type PlanItem, type PlanKind } from '../../core/planner';
+import { dayLabel, groupAgenda, localDate, overlaps, plannedMinutes, validatePlan, type PlanDraft, type PlanItem, type PlanKind } from '../../core/planner';
 import { Action, Body, Heading, Screen, useUI } from '../../ui';
 
 const kinds: PlanKind[] = ['Timetable entry', 'Study task'];
@@ -135,13 +136,24 @@ export default function Planner() {
               <Action title={`Next planned day: ${dayLabel(nextDate)}`} onPress={() => setDate(nextDate)} />
             )}
             {day.map(item => (
-              <View key={item.id} style={styles.entry}>
-                <Text style={styles.time}>{item.start}–{item.end} · {item.kind}</Text>
-                <Text style={styles.subhead}>{item.title}</Text>
+              <SummaryCard key={item.id} title={item.title} detail={item.kind}
+                metric={plannedMinutes(item)} unit="min"
+                rail={item.kind === 'Timetable entry' ? 'timetable' : 'study'}>
+                <CardChips values={[`${item.start}–${item.end}`]} />
                 {overlaps(item, day) && <Text style={[styles.label, styles.warning]}>Overlaps another item</Text>}
-                <Action title="Edit item" accessibilityLabel={`Edit ${item.title}`} onPress={() => setEditor({ item })} />
-                <Action title="Delete item" accessibilityLabel={`Delete ${item.title}`} onPress={() => confirmDelete(item)} />
-              </View>
+                <View style={[styles.rule, agendaStyles.controls]}>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${item.title}`}
+                    onPress={() => setEditor({ item })}
+                    style={({ pressed }) => [agendaStyles.control, pressed && styles.pressed]}>
+                    <Text style={styles.actionText}>Edit</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`}
+                    onPress={() => confirmDelete(item)}
+                    style={({ pressed }) => [agendaStyles.control, pressed && styles.pressed]}>
+                    <Text style={[styles.actionText, styles.warning]}>Delete</Text>
+                  </Pressable>
+                </View>
+              </SummaryCard>
             ))}
           </View>
         </>
@@ -154,3 +166,8 @@ export default function Planner() {
     </Screen>
   );
 }
+
+const agendaStyles = StyleSheet.create({
+  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  control: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 8 },
+});

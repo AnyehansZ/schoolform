@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from './components/icon';
 import { palettes, useTheme, type Palette } from './theme';
 
@@ -11,11 +11,8 @@ export function useUI() {
 export function Brand() {
   const { styles } = useUI();
   return (
-    <View accessible accessibilityLabel="Redance" accessibilityRole="header" style={styles.brand}>
-      <View style={styles.brandTile}>
-        <Image source={require('../assets/redance-foreground.png')} style={styles.brandMark} />
-      </View>
-      <Text style={styles.wordmark}>Redance</Text>
+    <View accessible accessibilityLabel="schoolform" accessibilityRole="header" style={styles.brand}>
+      <Text style={styles.wordmark}>school<Text style={styles.wordmarkTail}>form</Text></Text>
     </View>
   );
 }
@@ -97,12 +94,11 @@ export async function openPortal() {
 function createStyles(palette: Palette) {
   return StyleSheet.create({
     brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    brandTile: { width: 33, height: 33, borderRadius: 8, backgroundColor: '#292236', alignItems: 'center', justifyContent: 'center' },
-    brandMark: { width: 51, height: 51 },
-    wordmark: { fontSize: 21, fontWeight: '800', letterSpacing: -0.65, color: palette.ink },
+    wordmark: { fontSize: 27, fontWeight: '800', letterSpacing: -1.25, color: palette.ink },
+    wordmarkTail: { fontWeight: '500', color: palette.accent },
     screen: { flex: 1, backgroundColor: palette.paper },
-    content: { padding: 20, gap: 19, paddingBottom: 38, width: '100%', maxWidth: 640, alignSelf: 'center' },
-    heading: { fontFamily: 'serif', fontSize: 36, fontWeight: '700', color: palette.ink },
+    content: { padding: 18, gap: 15, paddingBottom: 38, width: '100%', maxWidth: 640, alignSelf: 'center' },
+    heading: { fontSize: 31, fontWeight: '800', letterSpacing: -0.7, color: palette.ink },
     subhead: { fontSize: 20, fontWeight: '700', color: palette.ink },
     body: { fontSize: 16, color: palette.muted },
     kicker: { fontSize: 13, fontWeight: '700', letterSpacing: 1.1, color: palette.accent },

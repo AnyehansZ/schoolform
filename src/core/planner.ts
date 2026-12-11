@@ -50,6 +50,12 @@ export function validatePlan(draft: PlanDraft): string | undefined {
   if (draft.start >= draft.end) return 'End time must be after start time on the same day.';
 }
 
+export function plannedMinutes({ start, end }: Pick<PlanDraft, 'start' | 'end'>) {
+  const [startHour, startMinute] = start.split(':').map(Number);
+  const [endHour, endMinute] = end.split(':').map(Number);
+  return (endHour - startHour) * 60 + endMinute - startMinute;
+}
+
 export function groupAgenda(items: readonly PlanItem[]) {
   const days = new Map<string, PlanItem[]>();
   const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));

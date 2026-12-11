@@ -1,9 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+import { CardChips, SummaryCard } from '../components/summary-card';
 import { loadAcademic, type AcademicState } from '../core/academic';
 import { demoAdapter } from '../core/demo';
-import { Action, Body, Heading, LedgerLink, openPortal, Screen, useUI } from '../ui';
+import { Action, Body, Heading, openPortal, Screen, useUI } from '../ui';
 
 function AcademicContent({ state }: { state: AcademicState }) {
   const router = useRouter();
@@ -11,7 +12,7 @@ function AcademicContent({ state }: { state: AcademicState }) {
   switch (state.status) {
     case 'notConfigured':
       return <>
-        <Body>Redance can’t show your official records. Open the portal in your browser to see them.</Body>
+        <Body>schoolform can’t show your official records. Open the portal in your browser to see them.</Body>
         <Action variant="primary" title="Open official portal" onPress={openPortal} />
       </>;
     case 'loading':
@@ -28,12 +29,20 @@ function AcademicContent({ state }: { state: AcademicState }) {
           <Text accessibilityLiveRegion="polite" style={styles.body}>No registered courses to show.</Text>
         ) : (
           <>
-            <View style={styles.rule}>
-              {state.courses.map(course => (
-                <LedgerLink key={course.id} icon="courses" title={course.title}
-                  detail={`${course.code} · ${course.credits} credits`}
-                  onPress={() => router.push({ pathname: '/course/[id]', params: { id: course.id } })} />
-              ))}
+            <View style={styles.group}>
+              {state.courses.map(course => {
+                const days = course.days?.join(' · ');
+                const unit = course.credits === 1 ? 'credit' : 'credits';
+                const label = [course.title, course.code, `${course.credits} ${unit}`, course.instructor, days]
+                  .filter(Boolean).join(', ');
+                return (
+                  <SummaryCard key={course.id} title={course.title} detail={course.instructor}
+                    metric={course.credits} unit={unit} accessibilityLabel={label}
+                    onPress={() => router.push({ pathname: '/course/[id]', params: { id: course.id } })}>
+                    <CardChips values={days ? [course.code, days] : [course.code]} />
+                  </SummaryCard>
+                );
+              })}
             </View>
             <Text accessibilityLiveRegion="polite" style={styles.label}>
               Total: {state.courses.reduce((sum, course) => sum + course.credits, 0)} credits

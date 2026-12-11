@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Redance",
-    "slug": "redance",
-    "icon": "./assets/redance-icon.png",
+    "name": "schoolform",
+    "slug": "schoolform",
+    "icon": "./assets/schoolform-icon.png",
     "version": "0.1.0",
     "userInterfaceStyle": "automatic",
     "platforms": ["android"],
@@ -10,8 +10,8 @@
       "package": "com.anyehansz.campusstudent",
       "allowBackup": false,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/redance-foreground.png",
-        "backgroundColor": "#352133"
+        "foregroundImage": "./assets/schoolform-foreground.png",
+        "backgroundColor": "#284FD6"
       }
     },
     "updates": { "enabled": false },

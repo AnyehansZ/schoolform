@@ -37,10 +37,10 @@ export default function Home() {
       <View style={styles.rule}>
         <LedgerLink icon="courses" title="Explore demo" detail="A fictional semester, separate from your plans."
           onPress={() => router.push({ pathname: '/courses', params: { mode: 'demo' } })} />
-        <LedgerLink icon="portal" title="Open official portal" detail="Opens in your browser. It won’t sign you into Redance."
+        <LedgerLink icon="portal" title="Open official portal" detail="Opens in your browser. It won’t sign you into schoolform."
           onPress={openPortal} />
       </View>
-      <Body>Redance is unofficial and works offline.</Body>
+      <Body>schoolform is unofficial and works offline.</Body>
     </Screen>
   );
 }
@@ -49,6 +49,6 @@ const home = StyleSheet.create({
   masthead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 16, rowGap: 12 },
   title: { flexGrow: 1, flexShrink: 1, gap: 2 },
   dateStamp: { paddingLeft: 13, borderLeftWidth: 3 },
-  day: { fontFamily: 'serif', fontSize: 42, fontWeight: '700', fontVariant: ['tabular-nums'], includeFontPadding: false },
+  day: { fontSize: 40, fontWeight: '700', fontVariant: ['tabular-nums'], includeFontPadding: false },
   agenda: { paddingTop: 12, gap: 10 },
 });

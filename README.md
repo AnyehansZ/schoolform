@@ -1,6 +1,6 @@
-# Redance
+# schoolform
 
-**An offline planner for classes and study time.** Redance is an unofficial, Android-first companion for University of Buea students. Use it without an account. The course preview is fictional, and the university’s portal remains the source for official records.
+**An offline planner for classes and study time.** schoolform is an unofficial, Android-first companion for University of Buea students. Use it without an account. The course preview is fictional, and the university’s portal remains the source for official records.
 
 ## A look inside
 
@@ -10,8 +10,8 @@
     <th>Course preview · Dark</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/planner-light.png" width="280" alt="Redance month calendar and labeled bottom navigation in light mode"></td>
-    <td><img src="docs/screenshots/courses-dark.png" width="280" alt="Redance synthetic registered courses and credit total in dark mode"></td>
+    <td><img src="docs/screenshots/planner-light.png" width="280" alt="schoolform month calendar and labeled bottom navigation in light mode"></td>
+    <td><img src="docs/screenshots/courses-dark.png" width="280" alt="schoolform synthetic registered courses and credit total in dark mode"></td>
   </tr>
 </table>
 
@@ -22,7 +22,7 @@ Screenshots are from an Android emulator running Expo Go. They contain no real a
 - A month calendar with a selected-day agenda, local entries, and overlap warnings.
 - A fictional semester with course information and a credit total.
 - System, Light, and Dark appearance; the preference stays on the device.
-- An explicit browser link to the official portal. Returning does not sign you into Redance.
+- An explicit browser link to the official portal. Returning does not sign you into schoolform.
 
 See [project status](PROJECT-STATUS.md) for what has been verified and what remains open.
 
@@ -43,7 +43,7 @@ After changing native configuration, regenerate the ignored Android project with
 
 ## Privacy and project scope
 
-Planner items and appearance are stored on the device, with no cloud sync or backup. **More → Clear local data** deletes planner entries and resets appearance. The app has no live academic adapter, credential form, analytics, or ads. **Open official portal** hands off to the system browser; Redance does not handle that session.
+Planner items and appearance are stored on the device, with no cloud sync or backup. **More → Clear local data** deletes planner entries and resets appearance. The app has no live academic adapter, credential form, analytics, or ads. **Open official portal** hands off to the system browser; schoolform does not handle that session.
 
 ## Contribute
 

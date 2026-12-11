@@ -1,6 +1,6 @@
-# Contributing to Redance
+# Contributing to schoolform
 
-Redance is Android-first, offline, and unofficial. Keep planner data on the device, use [fictional fixtures](demo-academic-data.json), and do not add credentials, live university traffic, tracking, or background services. The [developer handoff](DEV-SUPPORT.md) describes the current boundary.
+schoolform is Android-first, offline, and unofficial. Keep planner data on the device, use [fictional fixtures](demo-academic-data.json), and do not add credentials, live university traffic, tracking, or background services. The [developer handoff](DEV-SUPPORT.md) describes the current boundary.
 
 ## From an idea to a pull request
 

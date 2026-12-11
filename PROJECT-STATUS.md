@@ -1,4 +1,4 @@
-# Redance project status
+# schoolform project status
 
 **Stage:** pre-release, Android-first offline prototype. No store release or approved provider integration.
 
@@ -6,6 +6,7 @@ The development baseline is on local `dev`. The upstream repository still contai
 
 ## Implemented
 
+- The schoolform wordmark and launcher icon, a cobalt light/dark palette, and glanceable agenda and course cards.
 - Home, Planner, and More, with labeled bottom navigation and Android Back history.
 - A month calendar, day agenda, and local SQLite planner. Create, edit, delete, flag overlaps, and clear local data.
 - Fictional registered courses and read-only course details. The official portal opens in the system browser only when tapped.

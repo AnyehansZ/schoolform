@@ -52,15 +52,15 @@ export default function More() {
       </View>
       <View style={styles.group}>
         <Text accessibilityRole="header" style={styles.subhead}>What stays here</Text>
-        <Body>Your planner and appearance preference stay on this device. Redance doesn’t collect academic records, track activity, or back up your data.</Body>
+        <Body>Your planner and appearance preference stay on this device. schoolform doesn’t collect academic records, track activity, or back up your data.</Body>
         <Action variant="danger" title="Clear local data" onPress={clearLocalData} />
       </View>
       <View style={styles.group}>
-        <Text accessibilityRole="header" style={styles.subhead}>Redance and the university</Text>
-        <Body>Redance is unofficial and not endorsed by the University of Buea. The portal is the source for official records.</Body>
+        <Text accessibilityRole="header" style={styles.subhead}>schoolform and the university</Text>
+        <Body>schoolform is unofficial and not endorsed by the University of Buea. The portal is the source for official records.</Body>
         <LedgerLink icon="courses" title="Academic access" detail="Live academic records aren’t available here."
           onPress={() => router.push('/courses')} />
-        <LedgerLink icon="portal" title="Open official portal" detail="Opens in your browser, outside Redance."
+        <LedgerLink icon="portal" title="Open official portal" detail="Opens in your browser, outside schoolform."
           onPress={openPortal} />
       </View>
     </Screen>

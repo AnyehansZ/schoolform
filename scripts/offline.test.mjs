@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { AcademicUnavailable, createDemoAdapter, loadAcademic } from '../src/core/academic.ts';
-import { calendarWeeks, groupAgenda, monthOffset, overlaps, validatePlan } from '../src/core/planner.ts';
+import { calendarWeeks, groupAgenda, monthOffset, overlaps, plannedMinutes, validatePlan } from '../src/core/planner.ts';
 
 const fixture = JSON.parse(readFileSync(new URL('../demo-academic-data.json', import.meta.url)));
 const { period } = fixture;
@@ -61,6 +61,7 @@ test('planner validates nonempty titles, calendar dates, and same-day time range
   assert.ok(validatePlan({ ...draft, start: '8:00' }));
   assert.ok(validatePlan({ ...draft, end: '24:00' }));
   assert.ok(validatePlan({ ...draft, end: '08:00' }));
+  assert.equal(plannedMinutes({ start: '09:45', end: '11:15' }), 90);
 });
 
 test('agenda sorts by day and start time and treats adjacent entries as non-overlapping', () => {

@@ -29,12 +29,13 @@ export function TabDock({ state, emitter, navigateToTab, insets }: DockProps) {
 
   return (
     <View style={[dock.frame, {
-      backgroundColor: palette.paper,
+      backgroundColor: palette.surface,
+      borderTopColor: palette.line,
       paddingBottom: Math.max(insets.bottom, 8),
       paddingLeft: Math.max(insets.left, 15),
       paddingRight: Math.max(insets.right, 15),
     }]}>
-      <View accessibilityRole="tablist" style={[dock.plate, { backgroundColor: palette.surface, borderColor: palette.line }]}>
+      <View accessibilityRole="tablist" style={dock.plate}>
         {state.routes.map((route, index) => {
           const item = destinations[route.name as keyof typeof destinations];
           if (!item) return null;
@@ -63,8 +64,8 @@ export function TabDock({ state, emitter, navigateToTab, insets }: DockProps) {
 }
 
 const dock = StyleSheet.create({
-  frame: { paddingTop: 5, alignItems: 'center' },
-  plate: { width: '100%', maxWidth: 480, flexDirection: 'row', padding: 4, borderWidth: 1, borderRadius: 19, elevation: 1 },
+  frame: { paddingTop: 3, alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth },
+  plate: { width: '100%', maxWidth: 480, flexDirection: 'row', padding: 2 },
   target: { flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', padding: 4, gap: 1, borderRadius: 14 },
   icon: { width: 41, height: 26, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
   label: { fontSize: 12, fontWeight: '600', textAlign: 'center' },

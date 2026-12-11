@@ -2,7 +2,7 @@
 
 **Stage:** pre-release, Android-first offline prototype. No store release or approved provider integration.
 
-The development baseline is on local `dev`. The upstream repository still contains the initial bootstrap commit; the app and its contribution workflow have not been published.
+The development baseline and contribution workflow are available on [`dev` in AnyehansZ/schoolform](https://github.com/AnyehansZ/schoolform/tree/dev). This is development source, not a store release.
 
 ## Implemented
 
@@ -27,6 +27,5 @@ No live university adapter, login, cloud sync, analytics, advertising, payments,
 
 - Assemble and audit a fresh standalone APK. Verify offline startup, planner edits and deletion, and the official browser handoff without using real records.
 - Repeat the navigation and appearance walkthrough on a physical Android device, including a narrow viewport, large text, and TalkBack.
-- Confirm the development branch is available upstream before inviting contributions.
 
 See [contribution guidelines](CONTRIBUTING.md) for the development workflow.

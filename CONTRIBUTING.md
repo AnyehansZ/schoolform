@@ -8,13 +8,13 @@ schoolform is Android-first, offline, and unofficial. Keep planner data on the d
 2. **Work on a topic branch.** Fork the upstream repository for external contributions. Add the upstream remote if needed, then branch from the maintained development branch, `dev`:
 
    ```sh
-   git remote add upstream https://github.com/AnyehansZ/campus-student.git
+   git remote add upstream https://github.com/AnyehansZ/schoolform.git
    git fetch upstream
    git switch -c fix/describe-the-change upstream/dev
    npm ci
    ```
 
-   Maintainers can branch from local `dev` instead. If the upstream does not yet contain the development branch and app sources, the repository is still being bootstrapped; check [project status](PROJECT-STATUS.md) before opening a PR.
+   Maintainers can branch from local `dev` instead. If you already have an `upstream` remote pointing at the old repository URL, use `git remote set-url upstream https://github.com/AnyehansZ/schoolform.git` before fetching.
 3. **Check the actual behavior.** Run `npm run lint` before the build and `npm run check` afterward. For a UI change, include Android evidence using fictional data. For native changes, assemble the release-mode APK and run `npm run audit:android`. Say which checks were not run.
 4. **Send a focused PR to `dev`.** Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md), link the issue if there is one, and describe review steps. Keep unrelated reformatting, generated builds, and speculative features out of the diff.
 5. **Review before merging.** A maintainer checks scope, the author explanation, verification, and the applicable privacy or accessibility concerns. The contribution workflow runs lint, TypeScript, and synthetic tests on pull requests. Passing checks are not a substitute for that review. Maintainers decide when to promote `dev` to `main`.
